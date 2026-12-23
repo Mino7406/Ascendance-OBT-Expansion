@@ -1,4 +1,4 @@
-﻿# Builds the proxy winmm.dll of the gamepad fix (for developers; the release ZIP holds the finished winmm.dll).
+﻿# Builds the proxy winmm.dll of the gamepad fix (for developers; the finished winmm.dll is in this folder).
 # Needs: MinGW-w64 gcc (x86_64) and Python
 # Use: powershell -ExecutionPolicy Bypass -File _b\steam_input_fix\build.ps1
 $ErrorActionPreference = "Stop"

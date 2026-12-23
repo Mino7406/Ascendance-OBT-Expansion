@@ -1,5 +1,5 @@
-﻿# Builds the REFramework plugin against the crash when a loose texture is closed (F62). For developers; the release ZIP holds
-# the finished DLL in _b\content.
+﻿# Builds the REFramework plugin against the crash when a loose texture is closed (F62). For developers; the finished
+# DLL is in _b\content.
 # Needs: MinGW-w64 gcc (x86_64). The same gcc always gives the same bytes (compare with the SHA-256 in _b\content\monster_common.json)
 # Use: powershell -ExecutionPolicy Bypass -File _b\texture_close_fix\build.ps1
 $ErrorActionPreference = "Stop"

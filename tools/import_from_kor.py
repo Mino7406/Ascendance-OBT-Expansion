@@ -14,7 +14,7 @@ is already in here. A change inside code this edition does not have is left out 
 lines, the file gets conflict marks (<<<<<<< ours) and the tool ends with exit code 1.
 
 Only kit files can change: Start.cmd, Diagnose.cmd, _kit, _b, LICENSE, THIRD_PARTY_NOTICES.md, VERSION and the note in
-_downloads. README.md, docs, NEXUS_PAGE.md, NAME.txt, tools and tests belong to this repository. Nothing is committed.
+_downloads. README.md, docs, NAME.txt, tools and tests belong to this repository. Nothing is committed.
 """
 import argparse
 import fnmatch

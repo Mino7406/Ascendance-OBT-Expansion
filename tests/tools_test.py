@@ -150,6 +150,8 @@ def broken(out, base):
              ("_b/stub/routes.json", '\n{"__raw_hex": "' + ZH.encode().hex() + '"}', "hex body"), ("_b/content/packs.json", '\n"\\uc784\\uc2dc"', "escaped"),
              ("_b/tools/motion.py", "\nimport urllib.request\n", "network client"), ("_b/tools/rsz_save.py", "\nnot_defined()\n", "undefined name not_defined"),
              ("_kit/kit/start.ps1", "\r\nGet-UpdateInfo\r\n", "unknown command Get-UpdateInfo"), ("_kit/kit/mode.ps1", "\r\nif (\r\n", "does not parse"),
+             ("README.md", "\n[a](docs/none.png) [b](#no-such-part)\n", "docs/none.png is not in the package"),
+             ("THIRD_PARTY_NOTICES.md", "\n[b](#no-such-part)\n", "no heading for the link #no-such-part"),
              ("Start.cmd", "\r\ngoto nowhere\r\n", "goto nowhere has no label"), ("_b/stub/bind.conf", "\n<<<<<<< ours\n", "unfinished merge")]
     copy = base / "broken"
     shutil.copytree(out, copy)
@@ -171,7 +173,7 @@ def documents(base):
     page = base / "page"
     put(page, {"README.md": "a\n{{REPO_LINK}}/x\n", "tools/a": "", "docs/images/src/a.js": "x"})
     git(page, "init", "-q")
-    leave, build_release.LEAVE_OUT = build_release.LEAVE_OUT, ["tools/*"]
+    leave, build_release.LEAVE_OUT = build_release.LEAVE_OUT, ["tools/*", "docs/images/src/*"]
     try:
         assert build_release.unfilled(page) == ["README.md:2: {{REPO_LINK}}"] and build_release.kit_files(page) == ["README.md"]
     finally:
@@ -180,9 +182,10 @@ def documents(base):
 
 def package(out, base):
     files = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
+    assert {"_b/steam_input_fix/proxy.c", "_b/texture_close_fix/offline_lab_f62.c"} <= files, "the README links to the DLL sources"
     assert {"Start.cmd", "Diagnose.cmd", "NAME.txt", "LICENSE", "THIRD_PARTY_NOTICES.md", "VERSION", build_release.NOTE} <= files
     gone = ("tools/imported_from", "tools/check", "tests/", ".git", "NEXUS_PAGE", "update.ps1", "steam.ps1", "crash_relay", "steam_emu", "kitlang", "lang.txt",
-            "proxy.c", "offline_lab_f62.c", "dist/")
+            "docs/images/src/", "dist/")
     assert not [f for f in files for g in gone if g in f], files
     licence = (out / "LICENSE").read_text(encoding="utf-8")
     assert "OranImp" in licence and "Mino7406" in licence

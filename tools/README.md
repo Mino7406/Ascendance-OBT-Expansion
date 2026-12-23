@@ -20,7 +20,7 @@ removed here stays. The tool lists
 - `[LOOK]`: both sides changed the same lines (search for `<<<<<<<`), or a check failed
 
 It stops before writing anything when this repository has uncommitted changes or a Korean text has no English next to it.
-It never touches `README.md`, `docs/`, `NEXUS_PAGE.md`, `NAME.txt`, `tools/` or `tests/`.
+It never touches `README.md`, `docs/`, `NAME.txt`, `tools/` or `tests/`.
 `-Mark` only records a version as imported. `imported_from.json` is that record.
 
 ## Name

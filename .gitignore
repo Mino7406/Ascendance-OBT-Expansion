@@ -32,5 +32,8 @@ _downloads/*
 dist/
 tools/_bundle/
 
+# The text of the mod page is kept outside this repository
+NEXUS_PAGE.md
+
 .vscode/
 .idea/

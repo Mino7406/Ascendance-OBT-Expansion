@@ -1,6 +1,6 @@
 """Checks of a finished package folder. A problem stops build_release.py and is listed by import_from_kor.py.
 
-python tools/check.py <package folder>
+python tools/check.py <package folder or release ZIP>
 """
 import ast
 import builtins
@@ -9,12 +9,14 @@ import re
 import subprocess
 import sys
 import symtable
+import tempfile
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from transform import CJK  # noqa: E402
 
-TEXT = {".cmd", ".ps1", ".py", ".json", ".lua", ".md", ".txt", ".conf", ".html", ".css", ".csv", ".xml", ""}
+TEXT = {".cmd", ".ps1", ".py", ".json", ".lua", ".md", ".txt", ".conf", ".html", ".css", ".csv", ".xml", ".c", ""}
 BINARY = {".dll", ".delta", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
 # Characters or code that may stay although a rule below names them: (file, text in the line, reason)
 ALLOWED = [
@@ -112,9 +114,24 @@ def problems(folder):
                 found.append(f"{rel}:{error.lineno}: does not parse: {error.msg}")
                 continue
             found += [f"{rel}: undefined name {x}" for x in undefined(text, rel)]
+        if document:
+            found += links(path, text, rel)
         if path.suffix == ".cmd":
             found += command(path.read_bytes(), text, rel, folder)
     return found + archives(folder) + powershell(folder)
+
+
+def links(path, text, rel):
+    """Relative links and pictures have to be in the package, links to a heading need that heading."""
+    headings = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+?)\s*$", text)}
+    found = []
+    for target in re.findall(r"\]\(([^)\s]+)\)", text):
+        if target.startswith("#"):
+            if target[1:] not in headings:
+                found.append(f"{rel}: no heading for the link {target}")
+        elif not re.match(r"[a-z]+:", target) and not (path.parent / target).exists():
+            found.append(f"{rel}: {target} is not in the package")
+    return found
 
 
 def command(raw, text, rel, folder):
@@ -152,7 +169,7 @@ foreach ($f in $files) {
 foreach ($rel in $asts.Keys) {
     foreach ($c in $asts[$rel].FindAll({ param($a) $a -is [Management.Automation.Language.CommandAst] }, $true)) {
         $n = $c.GetCommandName()
-        if (-not $n -or $defs[$n] -or $n -match '[\\/%]|\.ps1$') { continue }
+        if (-not $n -or $defs[$n] -or $n -eq 'gcc' -or $n -match '[\\/%]|\.ps1$') { continue }
         if (-not (Get-Command $n -ErrorAction SilentlyContinue)) { Write-Output ($rel + ':' + $c.Extent.StartLineNumber + ': unknown command ' + $n) }
     }
 }
@@ -168,6 +185,12 @@ foreach ($rel in $asts.Keys) {
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    result = problems(sys.argv[1])
+    package = Path(sys.argv[1])
+    with tempfile.TemporaryDirectory(prefix="check-", ignore_cleanup_errors=True) as unpacked:
+        if package.is_file():
+            with zipfile.ZipFile(package) as z:
+                z.extractall(unpacked)
+            package, = Path(unpacked).iterdir()         # one root folder
+        result = problems(package)
     print("\n".join(result) or "OK")
     sys.exit(1 if result else 0)

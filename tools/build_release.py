@@ -27,9 +27,7 @@ import check  # noqa: E402
 
 NOTE = "_downloads/PUT_FILES_HERE.txt"
 # In the repository, but not in the ZIP. Every pattern has to match something, so this list cannot go stale.
-LEAVE_OUT = ["tools/*", "tests/*", ".gitattributes", ".gitignore", "_b/steam_input_fix/build.ps1", "_b/steam_input_fix/gen_stubs.py",
-             "_b/steam_input_fix/proxy.c", "_b/texture_close_fix/*"]
-MAYBE = ["NEXUS_PAGE.md", "docs/images/src/*"]          # may be missing: the mod page text and what the pictures are made from
+LEAVE_OUT = ["tools/*", "tests/*", ".gitattributes", ".gitignore", "docs/images/src/*"]
 DOCUMENTS = ["README.md", "docs"]
 
 
@@ -50,8 +48,8 @@ def name(key, root=ROOT):
 def unfilled(root=ROOT):
     """Places in the documents that still hold a {{NAME}} to fill in."""
     found = []
-    for rel in ["NEXUS_PAGE.md", *(f for f in kit_files(root) if f.endswith(".md"))]:
-        text = (root / rel).read_text(encoding="utf-8") if (root / rel).is_file() else ""
+    for rel in (f for f in kit_files(root) if f.endswith(".md")):
+        text = (root / rel).read_text(encoding="utf-8")
         found += [f"{rel}:{n}: {m}" for n, line in enumerate(text.split("\n"), 1) for m in re.findall(r"\{\{\w+\}\}", line)]
     return found
 
@@ -67,9 +65,9 @@ def line_ends(rel, data):
 def kit_files(root=ROOT):
     files = [f for f in git("ls-files", "-z", "--cached", "--others", "--exclude-standard", root=root).split("\0") if f and (root / f).is_file()]
     drop = set()
-    for pattern in LEAVE_OUT + MAYBE:
+    for pattern in LEAVE_OUT:
         hit = fnmatch.filter(files, pattern)
-        if not hit and pattern not in MAYBE:
+        if not hit:
             raise ValueError(f"build_release.py LEAVE_OUT: {pattern} matches no file")
         drop.update(hit)
     return sorted(set(files) - drop)

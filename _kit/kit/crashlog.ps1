@@ -294,7 +294,7 @@ function New-CrashZip([string]$game, [string]$Dir, [switch]$NoDumps) {
 
 function Show-Manual([string]$zip) {
     Write-Host ""
-    Write-Host ("  " + "Nothing was sent. If you ask for help on the mod page, you can share this file: " + $zip) -ForegroundColor Yellow
+    Write-Host ("  " + "Nothing was sent. Crash dumps can contain personal data, so do not post this ZIP publicly: " + $zip) -ForegroundColor Yellow
     if (-not $NoExplorer) { Start-Process explorer.exe -ArgumentList ('/select,"' + $zip + '"') }
 }
 

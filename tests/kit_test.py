@@ -248,6 +248,9 @@ def scripts(base):
     text, made = done.stdout.decode("utf-8"), list(desk.glob("*.zip"))
     assert done.returncode == 0 and len(made) == 1 and "Nothing was sent" in text, (text, done.stderr)
     assert not check.CJK.search(text.replace(desk.name, "")), text
+    # dumps can hold personal data: neither the script nor the README may invite anyone to post the ZIP
+    assert "do not post this ZIP publicly" in text and "share this file" not in text, text
+    assert "**Do not post this ZIP publicly.**" in (kit / "README.md").read_text(encoding="utf-8")
     with zipfile.ZipFile(made[0]) as z:
         assert sorted(z.namelist()) == ["CrashReport.txt", "installed.json", "options.json", "re2_framework_log.prev.txt",
                                         "re2_framework_log.txt", "reframework_crash.dmp", "summary.txt"], z.namelist()

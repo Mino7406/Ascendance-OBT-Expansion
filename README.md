@@ -273,7 +273,7 @@ The missing numbers are not used.
 
 ### Run `Diagnose.cmd` first
 
-It checks the kit's Python, the certificate, hosts, the server, the game patch, Steam and programs that often interfere, and it suggests a fix for everything marked **[PROBLEM]**. It changes nothing. The result is copied to your clipboard and saved as `diagnose_result.txt`, with your user name removed, ready to paste when you ask for help. It is most useful **after** you have tried to start the game.
+It checks the kit's Python, the certificate, hosts, the server, the game patch, Steam and programs that often interfere, and it suggests a fix for everything marked **[PROBLEM]**. It changes nothing. The result is copied to your clipboard and saved as `diagnose_result.txt`, with your user name removed, ready to paste when you [ask for help](#ask-for-help). It is most useful **after** you have tried to start the game.
 
 | Problem | Solution |
 |---|---|
@@ -309,11 +309,21 @@ Do not use `6` → `3` (Steam shortcut): most pads do not work in that mode.
 
 ### The game crashed
 
-Choose `9` → `5`. It collects the logs of the crashed run in a ZIP on your Desktop. **Nothing is ever sent.** You decide whether to share the file. Do it before you play again, because the next runs overwrite the logs.
+Choose `9` → `5`. It collects the logs of the crashed run in a ZIP on your Desktop. **Nothing is ever sent.** Do it before you play again, because the next runs overwrite the logs.
 
 The ZIP holds the REFramework logs, the game's crash report and dumps, the list of installed `+` files, and a summary: kit version, last quest and monster, Windows version, graphics card and driver, and the state of the `+` files.
 
-User and PC names are removed from the text logs, but **crash dumps (`.dmp`) are included as they are** and can contain data from the game's memory. Keep that in mind before you post the ZIP in public.
+User and PC names are removed from the text logs, but **crash dumps (`.dmp`) are included as they are** and can contain personal data from the game's memory. **Do not post this ZIP publicly.** The window also shows one line with the crash address, the quest and the monster. That line is safe to copy into your post.
+
+### Ask for help
+
+Write in the **Posts** tab of the Nexus Mods page and include:
+
+- the result of `Diagnose.cmd`
+- the quest you were in, or the menu number you chose
+- the message you saw, if there was one
+
+**Never post** the crash ZIP or anything from `_b\certs`.
 
 ---
 

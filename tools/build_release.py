@@ -29,7 +29,7 @@ NOTE = "_downloads/PUT_FILES_HERE.txt"
 # In the repository, but not in the ZIP. Every pattern has to match something, so this list cannot go stale.
 LEAVE_OUT = ["tools/*", "tests/*", ".gitattributes", ".gitignore", "_b/steam_input_fix/build.ps1", "_b/steam_input_fix/gen_stubs.py",
              "_b/steam_input_fix/proxy.c", "_b/texture_close_fix/*"]
-MAYBE = ["NEXUS_PAGE.md"]
+MAYBE = ["NEXUS_PAGE.md", "docs/images/src/*"]          # may be missing: the mod page text and what the pictures are made from
 DOCUMENTS = ["README.md", "docs"]
 
 
@@ -45,6 +45,15 @@ def name(key, root=ROOT):
     if not re.fullmatch(rule, value):
         raise ValueError(f"NAME.txt: {key} is missing or has characters that cmd or a file name cannot take: {value!r}")
     return value
+
+
+def unfilled(root=ROOT):
+    """Places in the documents that still hold a {{NAME}} to fill in."""
+    found = []
+    for rel in ["NEXUS_PAGE.md", *(f for f in kit_files(root) if f.endswith(".md"))]:
+        text = (root / rel).read_text(encoding="utf-8") if (root / rel).is_file() else ""
+        found += [f"{rel}:{n}: {m}" for n, line in enumerate(text.split("\n"), 1) for m in re.findall(r"\{\{\w+\}\}", line)]
+    return found
 
 
 def line_ends(rel, data):
@@ -173,11 +182,11 @@ def write_zip(out, target, folder):
 
 
 def build(out, bundle=None, require_docs=False):
-    """Fill the empty folder out with the finished package. Returns (missing documents, version of the bundled Python)."""
+    """Fill the empty folder out with the finished package. Returns (what the documents still need, version of the bundled Python)."""
     name("TITLE"), name("SHORT"), name("FILE")
-    missing = [x for x in DOCUMENTS if not (ROOT / x).exists()]
+    missing = [x + " is missing" for x in DOCUMENTS if not (ROOT / x).exists()] + [x + " is not filled in" for x in unfilled()]
     if missing and require_docs:
-        raise ValueError("missing documents: " + ", ".join(missing))
+        raise ValueError("the documents are not finished:\n  " + "\n  ".join(missing))
     if (ROOT / NOTE).read_text(encoding="utf-8") != downloads_note():
         raise ValueError(NOTE + " does not match TOOLS in _b/tools/content.py: run python tools/build_release.py --note")
     stage(out)
@@ -195,7 +204,7 @@ def main():
     ap.add_argument("--bundle", type=Path, default=HERE / "_bundle", help="folder with the files of bundle.json")
     ap.add_argument("--fetch", action="store_true", help="download the pinned files into the bundle folder first")
     ap.add_argument("--no-bundle", action="store_true", help="test build without Python; the file name says so")
-    ap.add_argument("--require-docs", action="store_true")
+    ap.add_argument("--require-docs", action="store_true", help="stop when a document is missing or not filled in (use it for a release)")
     ap.add_argument("--keep", type=Path, help="also leave the unpacked package in this new folder")
     ap.add_argument("--note", action="store_true", help="only write " + NOTE + " again")
     a = ap.parse_args()
@@ -219,7 +228,7 @@ def main():
         print("BUILD FAILED\n" + str(error))
         return 1
     for x in missing:
-        print("  [WARN] not in the package yet: " + x)
+        print("  [WARN] documents: " + x)
     if git("status", "--porcelain").strip():
         print("  [WARN] built from uncommitted changes")
     print("  [WARN] built without Python: for tests only, do not publish" if a.no_bundle else "  bundled Python " + python)

@@ -3,7 +3,7 @@
 #
 #   powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -RequireDocs
 #
-#   -RequireDocs  stop when README.md or docs\ is missing (use this for a release)
+#   -RequireDocs  stop when README.md or docs\ is missing or still has a {{NAME}} to fill in (use this for a release)
 #   -Fetch        first download the Python files listed in tools\bundle.json into tools\_bundle (once, about 16 MB)
 #   -NoBundle     test build without Python; the ZIP name ends in -NO-PYTHON
 #   -Keep <dir>   also leave the unpacked package in this new folder

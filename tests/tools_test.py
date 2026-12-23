@@ -166,6 +166,18 @@ def broken(out, base):
     assert any("file name is not ASCII" in x for x in found) and "_runtime/python/python313.zip: archive inside the package" in found
 
 
+def documents(base):
+    """Unfilled places are found, picture sources stay out of the ZIP."""
+    page = base / "page"
+    put(page, {"README.md": "a\n{{REPO_LINK}}/x\n", "tools/a": "", "docs/images/src/a.js": "x"})
+    git(page, "init", "-q")
+    leave, build_release.LEAVE_OUT = build_release.LEAVE_OUT, ["tools/*"]
+    try:
+        assert build_release.unfilled(page) == ["README.md:2: {{REPO_LINK}}"] and build_release.kit_files(page) == ["README.md"]
+    finally:
+        build_release.LEAVE_OUT = leave
+
+
 def package(out, base):
     files = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
     assert {"Start.cmd", "Diagnose.cmd", "NAME.txt", "LICENSE", "THIRD_PARTY_NOTICES.md", "VERSION", build_release.NOTE} <= files
@@ -236,6 +248,7 @@ def main():
     ready = BUNDLE.is_dir() and not build_release.bundle_state(BUNDLE)[1]
     with tempfile.TemporaryDirectory(prefix="tools-test-", ignore_cleanup_errors=True) as folder:
         base = Path(folder)
+        documents(base)                         # before the threads: it swaps a list of build_release
         with ThreadPoolExecutor(4) as pool:
             first = {"conversion": pool.submit(conversion), "merge": pool.submit(merging), "import": pool.submit(importing, base / "i")}
             (base / "i").mkdir()
@@ -249,7 +262,7 @@ def main():
                 job.result()
                 print("ok  " + label)
     print("PASS tools" + ("" if ready else "  (skipped: bundled Python and local server, no files in tools/_bundle)")
-          + (f"  (documents missing: {', '.join(missing)})" if missing else ""))
+          + (f"  (documents: {', '.join(missing)})" if missing else ""))
 
 
 if __name__ == "__main__":

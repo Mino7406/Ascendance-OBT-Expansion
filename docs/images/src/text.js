@@ -54,10 +54,11 @@ const TEXT = {
 
     '02_download': {
       title: 'Download and extract',
-      url: "Nexus Mods · this mod's page · Files",
-      page: `<b style="font-size:16px">Main files</b>
-        <div class="asset hit">📦 <a>${NAME.FILE}-vX.Y.Z.zip</a>
-          <div style="margin-top:6px"><span class="btn pri">Manual download</span></div></div>`,
+      url: 'github.com/Mino7406/Ascendance-OBT-Expansion/releases',
+      page: `<b style="font-size:17px">vX.Y.Z</b><span class="tag">Latest</span>
+        <div style="margin-top:4px"><small>▼</small> <b>Assets</b></div>
+        <div class="asset hit">📦 <a>${NAME.FILE}-vX.Y.Z.zip</a></div>
+        <div class="asset">📄 <a>Source code (zip)</a></div>`,
       tree: [
         `${NAME.FILE}\\`,
         ' ├ _b',
@@ -69,7 +70,7 @@ const TEXT = {
         ' ├ <mark>Start.cmd</mark>     <em>&lt;- the only file you need</em>',
         ' └ Diagnose.cmd  <em>&lt;- if something fails</em>',
       ],
-      note: '① Download the ZIP from the <b>Files</b> tab &nbsp; ② Right-click it → <b>Extract All</b> &nbsp; ③ Keep the folder somewhere simple, such as the Desktop. Do not put it in the game folder.',
+      note: '① Download <b>…-vX.Y.Z.zip</b> under <b>Assets</b>, not the source code &nbsp; ② Right-click it → <b>Extract All</b> &nbsp; ③ Keep the folder somewhere simple, such as the Desktop. Do not put it in the game folder.',
     },
 
     '03_install': {

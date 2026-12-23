@@ -45,9 +45,9 @@ You do **not** need to install Python or type any commands. Python and the packa
 
 ## 2. Download and extract
 
-![Download the ZIP from the Files tab and extract the whole folder](docs/images/02_download.png)
+![Download the ZIP from the Releases page and extract the whole folder](docs/images/02_download.png)
 
-1. Download `Ascendance-OBT-Expansion-v....zip` from the **Files** tab of the Nexus Mods page. Do not use **Code → Download ZIP** on GitHub: that is only the source code, without the Python the kit needs.
+1. Download `Ascendance-OBT-Expansion-v....zip` from the [**Releases**](https://github.com/Mino7406/Ascendance-OBT-Expansion/releases/latest) page, under **Assets**. Do not use **Source code (zip)** or **Code → Download ZIP**: those are only the source code, without the Python the kit needs.
 2. Right-click the ZIP and choose **Extract All**. Do not run anything from inside the ZIP.
 3. Keep the `Ascendance-OBT-Expansion` folder somewhere simple, such as the Desktop. It does not belong in the game folder, and a mod manager cannot install it.
 
@@ -240,7 +240,7 @@ Only the kit save is changed, after a backup. If it holds several characters, th
 
 ## Updating to a new version
 
-The kit does not check for updates. New versions are posted on the Nexus Mods page.
+The kit does not check for updates. New versions are posted on the [Releases](https://github.com/Mino7406/Ascendance-OBT-Expansion/releases/latest) page.
 
 1. Close the game and choose `3` Stop, then close the kit window.
 2. Extract the new ZIP to the same place as before and let it **replace** the files.
@@ -317,7 +317,7 @@ User and PC names are removed from the text logs, but **crash dumps (`.dmp`) are
 
 ### Ask for help
 
-Write in the **Posts** tab of the Nexus Mods page and include:
+Open an [issue on GitHub](https://github.com/Mino7406/Ascendance-OBT-Expansion/issues) and include:
 
 - the result of `Diagnose.cmd`
 - the quest you were in, or the menu number you chose

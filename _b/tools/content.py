@@ -72,7 +72,7 @@ def source_hint(kind):
     if kind == "retail":
         return "\n  " + ("The main game seems to have been updated and no longer matches this kit version. "
             "The beta folder was not changed.\n"
-            "  Get the latest kit from its Nexus Mods page, then run [+] again. If the latest kit says the same, "
+            "  Get the latest kit from its GitHub Releases page, then run [+] again. If the latest kit says the same, "
             "run Steam's \"Verify integrity of game files\" on the main game and try again.")
     return "\n  " + ("The beta's game files seem changed or damaged. The beta folder was not changed.\n"
         "  Run Steam's \"Verify integrity of game files\" on the beta, run [1] Install again, then run [+] again.")

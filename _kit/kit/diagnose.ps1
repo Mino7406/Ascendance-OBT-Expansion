@@ -34,7 +34,7 @@ if (Test-Path $startCmd) {
     $lf = ($raw | Where-Object { $_ -eq 10 }).Count
     $cr = ($raw | Where-Object { $_ -eq 13 }).Count
     if ($cr -lt $lf) {
-        Fail "Start.cmd line endings broken" "This is an old ZIP (the menu behaves strangely)" "Download a fresh ZIP from Nexus Mods and start over"
+        Fail "Start.cmd line endings broken" "This is an old ZIP (the menu behaves strangely)" "Download a fresh ZIP from the GitHub Releases page and start over"
     } else { Pass "Start.cmd file" }
 }
 

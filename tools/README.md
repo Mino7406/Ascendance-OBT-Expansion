@@ -6,7 +6,7 @@ Not part of the release ZIP. Python 3.11 or newer and git are needed; nothing he
 | --- | --- |
 | Take over fixes from the Korean kit | `powershell -ExecutionPolicy Bypass -File tools\import_from_kor.ps1 -Kor <folder of the Korean repository>` |
 | Test | `python -B tests\kit_test.py` and `python -B tests\tools_test.py` |
-| Test the `[+]` content on this PC (needs the beta and the main game, writes only to a temporary folder) | `python -B tests\content_test.py` |
+| Test the `[+]` content on this PC (needs the beta and the main game, writes only to a temporary folder) | `python -B tests\content_test.py --game <beta game folder>` |
 | Build the ZIP | `powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -RequireDocs` |
 
 ## Import

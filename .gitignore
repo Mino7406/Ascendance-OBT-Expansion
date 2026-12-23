@@ -1,0 +1,36 @@
+# Certificates and their private keys: made on each PC, never commit
+*.key
+_b/certs/leaf/
+_b/certs/ca/
+
+# Captures and logs (may hold tokens and signatures)
+_b/capture/
+_b/logs/
+
+# Backups and choices of the PC the kit runs on
+_backup_game/
+_backup_save/
+_b/launch_mode.txt
+_b/game_dir.txt
+_b/crash_checked.txt
+diagnose_result.txt
+*.bak
+*.bak_*
+*.orig
+*.disabled
+
+# Runtime: the release ZIP brings its own Python (tools/build_release.ps1)
+_runtime/
+__pycache__/
+*.pyc
+
+# Files the user downloads for menu [+]; only the note is part of the repository
+_downloads/*
+!_downloads/PUT_FILES_HERE.txt
+
+# Release tools
+dist/
+tools/_bundle/
+
+.vscode/
+.idea/

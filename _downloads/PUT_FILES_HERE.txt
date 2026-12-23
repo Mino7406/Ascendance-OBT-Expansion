@@ -1,0 +1,12 @@
+Menu [+] (main-game monsters) needs these two official files. The kit does not download anything by itself.
+Download them with your browser and put them in this folder. Do not unzip them.
+
+ree-pak-cli.exe
+  https://github.com/eigeen/ree-pak-rs/releases/download/v0.7.2/ree-pak-cli.exe
+  SHA-256 bc4e561194a74faa3dbac06bd4ca0039eff85d047a8075c67895047212723101
+
+REFramework.zip
+  https://github.com/praydog/REFramework-nightly/releases/download/nightly-01473-c79beac7c6e7cc9b12c4931006fba33d731a5adf/REFramework.zip
+  SHA-256 622faa2b608afe18f724653e6af9a5017a7b889ffbb8dffc9e8b622a45651b9a
+
+The kit checks the SHA-256 before it uses a file, so only exactly these versions work.

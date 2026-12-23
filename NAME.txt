@@ -1,0 +1,5 @@
+# The name of this kit, in one place. Start.cmd, the messages and tools/build_release.ps1 read it from here.
+# Plain ASCII only. The folder this file is in may have any name.
+TITLE=Ascendance OBT Expansion - Easy Installer
+SHORT=Ascendance OBT Expansion
+FILE=Ascendance-OBT-Expansion

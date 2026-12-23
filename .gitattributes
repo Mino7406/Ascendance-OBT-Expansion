@@ -1,0 +1,17 @@
+# Scripts need CRLF line ends in every checkout and every ZIP: cmd.exe misreads goto/call labels in an LF batch file.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.txt text eol=crlf
+LICENSE text eol=crlf
+*.md text
+*.py text
+*.c text
+
+*.dll binary
+*.delta binary
+*.png binary
+*.jpg binary
+
+# Content recipes and their Lua scripts are checked byte for byte.
+_b/content/*.lua text eol=lf
+_b/content/*.json -text

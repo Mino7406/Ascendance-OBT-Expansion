@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Merge gear, items and money of a main-game character into the kit's (beta) character. Menu [5].
 
+The main game's save is only read. The one file this script writes is the kit's character file (SS4_data002 to 004Slot.bin);
+the write function stops at any other name.
+Merged (what the kit's character already has stays): items and decorations (the larger count), item discovery, mission
+clear flags, weapons, armor, charms and kinsects, artian parts, layered gear, money and points (the larger value).
+Not touched: worn gear, progress, looks, Palico gear, name and hunter ID.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

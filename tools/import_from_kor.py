@@ -69,7 +69,7 @@ def kor_files(kor, ref):
 def english(kor, blobs):
     """{path: (text or None for a binary file, bytes)} for {path: git object}. Raises before anything is written."""
     out, scripts, errors = {}, [], []
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         for path, blob in blobs.items():
             data = git(kor, "cat-file", "blob", blob, text=False)
             if Path(path).suffix.lower() in check.BINARY:
@@ -104,7 +104,7 @@ def english(kor, blobs):
 
 def merge(ours, base, theirs):
     """(text, number of conflicts, changed lines left out because this edition does not have the code around them)"""
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         names = []
         for label, value in (("ours", ours), ("base", base), ("theirs", theirs)):
             path = Path(folder) / label
@@ -230,9 +230,9 @@ def merge_files(kor, root, before, now, show):
     return todo
 
 
-def python_version(kor, show):
+def python_version(kor, ref, show):
     """The bundled Python should be the one the Korean kit was tested with."""
-    common = git(kor, "show", "HEAD:_kit/kit/common.ps1")
+    common = git(kor, "show", ref + ":_kit/kit/common.ps1")
     python = json.loads((HERE / "bundle.json").read_text(encoding="utf-8"))["python"]
     if not re.search(re.escape(python["sha256"]), common, re.I):
         show(f"  [note] the Korean kit uses another Python than tools/bundle.json ({python['version']})")
@@ -247,17 +247,19 @@ def main():
     a = ap.parse_args()
     try:
         todo = run(a.kor, ref=a.ref, mark=a.mark)
-        python_version(a.kor, print)
-        with tempfile.TemporaryDirectory(prefix="import-") as folder:
+        python_version(a.kor, a.ref, print)
+        with tempfile.TemporaryDirectory(prefix="import-", ignore_cleanup_errors=True) as folder:
             build_release.stage(Path(folder))
             found = check.problems(Path(folder))
+        open_merge = {x.split(":")[0] for x in found if "unfinished merge" in x}        # already listed above
+        found = [x for x in found if x.split(":")[0] not in open_merge]
     except (ValueError, OSError) as error:
         print("IMPORT STOPPED\n" + str(error))
         return 1
     for x in found:
         print("  [LOOK]    " + x)
     if todo or found:
-        print(f"\n{todo + len(found)} thing(s) to look at. Fix them, run the tests, then commit. To undo the import: git checkout . && git clean -fd _b _kit")
+        print(f"\n{todo + len(found)} thing(s) to look at. Fix them, run the tests, then commit. To undo the import: git checkout . and then git clean -fd _b _kit")
         return 1
     print("\nDone. Look at git diff, run the tests, then commit.")
     return 0

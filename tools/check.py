@@ -97,7 +97,10 @@ def problems(folder):
                 if pattern.search(line):
                     found.append(f"{rel}:{n}: {why}: {line.strip()[:100]}")
         if path.suffix == ".json":
-            json.loads(text)
+            try:
+                json.loads(text)
+            except ValueError as error:
+                found.append(f"{rel}: does not parse: {error}")
             for data in re.findall(r'"__raw_hex": "([0-9a-fA-F]*)"', text):     # recorded responses are stored as hex
                 body = bytes.fromhex(data).decode("utf-8", "ignore")
                 if re.search(CJK.pattern + "{2}", body):

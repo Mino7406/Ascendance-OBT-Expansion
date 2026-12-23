@@ -259,7 +259,7 @@ def scripts(base):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    with tempfile.TemporaryDirectory(prefix="kit-test-") as folder:
+    with tempfile.TemporaryDirectory(prefix="kit-test-", ignore_cleanup_errors=True) as folder:
         base = Path(folder)
         for x in "nds":
             (base / x).mkdir()

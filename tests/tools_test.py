@@ -160,11 +160,7 @@ def broken(out, base):
     (copy / "_runtime/python").mkdir(parents=True)
     with zipfile.ZipFile(copy / "_runtime/python/python313.zip", "w") as z:
         z.writestr("os.pyc", b"")
-    old, check.json.loads = check.json.loads, lambda text: None             # two of the cases are no valid JSON any more
-    try:
-        found = check.problems(copy)
-    finally:
-        check.json.loads = old
+    found = check.problems(copy)
     for rel, _, why in cases:
         assert any(x.startswith(rel + ":") and why in x for x in found), (rel, why, found)
     assert any("file name is not ASCII" in x for x in found) and "_runtime/python/python313.zip: archive inside the package" in found
@@ -238,7 +234,7 @@ def main():
     record = json.loads((ROOT / importer.RECORD).read_text(encoding="utf-8"))
     assert record["version"] and len(record["files"]) > 80
     ready = BUNDLE.is_dir() and not build_release.bundle_state(BUNDLE)[1]
-    with tempfile.TemporaryDirectory(prefix="tools-test-") as folder:
+    with tempfile.TemporaryDirectory(prefix="tools-test-", ignore_cleanup_errors=True) as folder:
         base = Path(folder)
         with ThreadPoolExecutor(4) as pool:
             first = {"conversion": pool.submit(conversion), "merge": pool.submit(merging), "import": pool.submit(importing, base / "i")}

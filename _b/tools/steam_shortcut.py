@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Find the "non-Steam game" shortcut of MonsterHunterWilds.exe, so Steam Input (gamepads) works when the game is started through it.
 
+Reads userdata/<account>/config/shortcuts.vdf and prints one JSON line with the 64-bit ID for steam://rungameid/<ID>.
+--add / --remove (menu [6], [7]) add or remove only the kit's own shortcut; all other shortcuts keep their bytes. Nothing is
+written while Steam or the game runs, a backup is made first, and the file is read again after writing.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

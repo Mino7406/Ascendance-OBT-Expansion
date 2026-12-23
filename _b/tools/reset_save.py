@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Reset the kit's save (asked inside menu [7]).
 
+Deletes only the character and settings files the kit uses (SS4_*), after a backup in <kit>/_backup_save/<time>.
+Never deletes saves of the main game (data00-1.bin, data001Slot.bin, SS1_*) or of the official beta (folder 3065170).
+--list only shows the files, --delete makes the backup and deletes them.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

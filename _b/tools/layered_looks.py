@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Unlock layered gear for the kit's character (used by beta_save.py and main_save.py). Changes app.savedata.cEquipParam only.
 
+Armor, _OuterArmorFlags: bit = gender (male 0, female 1) x K + series (app.ArmorDef.SERIES) x 5 + part (head 0, chest 1, arms 2, waist 3, legs 4).
+  K is the number of series x 5: 1205 in the main game, 2485 in the beta. The beta does not move the bits, so for a character
+  that came from the main game the female bits lie in the place of male series 241 to 481 and female looks are locked.
+Kinsects, _OuterInsectFlags_MR: bit = app.WeaponDef.RodInsectID. Only the beta has it.
+When _MaxElement in the save differs from the values below, the game has changed and nothing is written.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

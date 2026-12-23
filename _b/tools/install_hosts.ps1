@@ -1,4 +1,7 @@
-﻿$ErrorActionPreference = "Stop"
+﻿# Points the server names of the beta to this PC in the hosts file, after a backup. Needs administrator rights.
+# The address comes from _b\stub\bind.conf. hosts cannot change a port, so the local server has to use 443; if another program
+# has 127.0.0.1:443, write "127.0.0.2 443" there.
+$ErrorActionPreference = "Stop"
 
 . (Join-Path $PSScriptRoot "hosts_file.ps1")   # $hostsPath, $marker, Remove-HostsBlock, Write-HostsFile ...
 $backup    = Join-Path $PSScriptRoot "hosts.bak_offline"

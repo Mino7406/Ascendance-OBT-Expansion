@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Set up or remove the temporary camps in the kit character's save. Called by menu [C] (camps.ps1).
 
+  python -B -u _b/tools/temp_camps.py --game "<beta game folder>"            set up (three regions)
+  python -B -u _b/tools/temp_camps.py --game "<beta game folder>" --remove   remove all, in every region
+  python -B -u _b/tools/temp_camps.py --game "<beta game folder>" --status   only show how many are set per region
+All characters are changed unless --slot names one. A backup goes to <kit>/_backup_save/<time> first.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

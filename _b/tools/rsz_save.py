@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Read and write the field structure of a decrypted MH Wilds save.
 
+A save is nested: class = field count, class hash, then (field hash, type, value) for each field. Hashes are murmur3_32 of the
+ASCII name with seed 0xFFFFFFFF, for example "HunterId" -> 0x043F3BB4. parse_file followed by write_file gives the same bytes.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

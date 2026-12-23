@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference = "Stop"
+﻿# Removes the lines install_hosts.ps1 wrote to the hosts file. Needs administrator rights.
+$ErrorActionPreference = "Stop"
 
 . (Join-Path $PSScriptRoot "hosts_file.ps1")   # $hostsPath, $marker, Remove-HostsBlock, Write-HostsFile ...
 $backup    = Join-Path $PSScriptRoot "hosts.bak_offline"

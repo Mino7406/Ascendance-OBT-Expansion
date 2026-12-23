@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Decrypt and encrypt MH Wilds save files (DSSS, "Mandarin").
 
+Python version of MandarinJuiceCore from MandarinJuice (MIT License, Copyright (c) 2026 Michał Gębicki,
+https://github.com/Mi5hmasH/MandarinJuice). Its 2048-bit integer code is replaced by Python integers.
+
+File: 16-byte header | slices | 0x8C-byte footer (salt 0x80, plain length 8, signature 4)
+Slice: 528-byte header (4 pairs of key parts, checksum, remaining length) | data (AES-128-OFB)
+
+  python save_crypto.py decrypt <in> <out> <steamid64>
+  python save_crypto.py encrypt <in> <out> <steamid64>
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

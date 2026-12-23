@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Local HTTPS server that answers the game in place of the beta servers.
 
+- picks the certificate by the requested domain (SNI); speaks HTTP/1.1, HTTP/2 and WebSocket
+- answers come from routes.json; {"__raw_hex": "..."} in a body stands for the recorded bytes
+- the consent answers (countries, documents, texts) carry the language and country the game asked for, see _consent_route
+- a request without an answer gets 200 with an empty msgpack map and is marked UNMATCHED in the log
+- requests go to _b/capture, the log to _b/logs/stub_<date>.log
+
+Options: --host, --port (hosts can only redirect names, so the game always uses port 443), --no-tls (for tests).
+The game has to trust _b/certs/ca/rootCA.crt, otherwise the log shows a TLS alert.
+"""
 import argparse
 import asyncio
 import datetime

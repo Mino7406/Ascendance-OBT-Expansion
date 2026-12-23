@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Make every validity window in routes.json last long (2023-11 to 2050-01), so the PC clock and time zone do not matter.
 
+Changes start/end/open/close/expire times only, never durations. --dry-run only shows what would change.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

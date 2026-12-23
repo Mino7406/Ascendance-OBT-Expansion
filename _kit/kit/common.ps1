@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference = "Stop"
+﻿# Shared functions of the menu scripts. Python runs in UTF-8 mode and its output is read as UTF-8 on every Windows language.
+$ErrorActionPreference = "Stop"
 $env:PYTHONUTF8 = "1"
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 

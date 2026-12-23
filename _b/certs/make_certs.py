@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Make the local certificate authority (CA) and one server certificate per Capcom domain.
 
+Writes _b/certs/ca/rootCA.crt and rootCA.key, _b/certs/leaf/<domain>.crt and .key, and _b/certs/leaf/_summary.txt.
+An existing CA is used again and only missing certificates are added; --force makes a new CA (it has to be installed again).
+"""
 import argparse
 import datetime
 import ipaddress

@@ -1,4 +1,6 @@
-﻿$hostsPath = Join-Path $env:SystemRoot "System32\drivers\etc\hosts"
+﻿# Shared by install_hosts.ps1 and uninstall_hosts.ps1: remove our block and write the hosts file.
+# A failed write leaves its reason in _b\logs\hosts_write_error.txt, because both scripts run in a hidden window; menu [3] shows it.
+$hostsPath = Join-Path $env:SystemRoot "System32\drivers\etc\hosts"
 $marker    = "# === MHWilds offline stub begin ==="
 $markerEnd = "# === MHWilds offline stub end ==="
 $hostsErrFile = Join-Path (Split-Path $PSScriptRoot -Parent) "logs\hosts_write_error.txt"

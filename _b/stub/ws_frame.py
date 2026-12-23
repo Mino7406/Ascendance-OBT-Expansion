@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Small WebSocket frame reader for the server log.
 
+Reads single and split frames, client masks and permessage-deflate; text, binary, close, ping and pong.
+It does not negotiate extensions, validate frames or recover from errors.
+"""
 import json
 import zlib
 

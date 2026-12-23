@@ -1,4 +1,6 @@
-﻿. (Join-Path $PSScriptRoot "common.ps1")
+﻿# Diagnosis (Diagnose.cmd): checks step by step what blocks the kit and copies the result to the clipboard.
+# Changes nothing: it only reads and tests the connection to this PC.
+. (Join-Path $PSScriptRoot "common.ps1")
 $ErrorActionPreference = "Continue"
 $P = Get-KitPaths
 

@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Apply or undo the start-up patches of MonsterHunterWilds.exe (Ascendance OBT 1.110.2.0).
 
+After the beta ended Steam no longer gives a licence for appid 3065170 and the game stops while starting. steam_appid.txt with
+2246340 (the main game, which the user owns) and a few patched checks let it start. The places and bytes are in the table below.
+Another build has other bytes: then nothing is written. The original exe is kept and --restore / --uninstall bring it back.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

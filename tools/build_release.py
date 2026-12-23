@@ -205,7 +205,7 @@ def main():
     try:
         if a.fetch:
             fetch(a.bundle)
-        with tempfile.TemporaryDirectory(prefix="release-") as folder:
+        with tempfile.TemporaryDirectory(prefix="release-", ignore_cleanup_errors=True) as folder:
             out = Path(folder) / name("FILE")
             out.mkdir()
             missing, python = build(out, None if a.no_bundle else a.bundle, a.require_docs)

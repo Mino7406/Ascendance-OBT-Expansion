@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Copy a character of the official beta (Steam appid 3065170) into the save the kit uses (appid 2246340). Menu [4].
 
+The kit runs as 2246340, so its save is in another folder, and the game refuses a plain copy because the hunter ID differs
+(CSE-00C00-0-0). So the character slots (SS4_data002 to 004Slot.bin) are decrypted, the hunter IDs are replaced with the ones
+the local server gives, and the slots are encrypted again into the kit's save folder. The kit's own system file stays.
+Saves of the main game (data00-1.bin, data001Slot.bin, SS1_*) are never touched.
+"""
 import os as _os, sys as _sys  # noqa: E401
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 

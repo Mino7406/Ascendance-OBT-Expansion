@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Self test of the local server. The game is not needed, the server has to be running.
 
+Checks the certificate chain with the generated CA, the right certificate for each domain, a msgpack POST that has to
+return 200 with application/msgpack, and that the request was recorded in _b/capture.
+"""
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "tools"))
 

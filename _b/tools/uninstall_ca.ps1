@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference = "Stop"
+﻿# Removes the local certificate from the current user's root store. No administrator rights needed; Windows asks once.
+$ErrorActionPreference = "Stop"
 
 $certs = Get-ChildItem Cert:\CurrentUser\Root | Where-Object { $_.Subject -like "*MHWilds Beta Offline*" }
 if (-not $certs) {

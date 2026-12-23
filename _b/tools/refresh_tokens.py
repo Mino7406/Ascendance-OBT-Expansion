@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Move the dates (iat, exp) of all JWT tokens in routes.json into the future. Header and signature stay as they are.
 
+--days <n> (default 3650), --dry-run only shows what would change.
+"""
 import argparse
 import base64
 import json

@@ -1,4 +1,9 @@
-﻿param(
+﻿# Keeps the hosts lines only while the game runs (as administrator, without a window).
+#   1) install_hosts.ps1  2) waits for the game to start and to close  3) uninstall_hosts.ps1
+# The beta and the main game use the same domains, so the main game could not go online (R1152) while the lines are there.
+# Ends at once when _b\logs\hosts_session.stop appears (menu [3] and [7] make it), or when the main game is started.
+# If the PC is switched off in between, the lines stay: menu [3] removes them.
+param(
     [int]$AppearTimeout = 300,
     [int]$Grace = 20,
     [string]$BetaExe = ""

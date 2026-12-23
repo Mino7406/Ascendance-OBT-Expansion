@@ -8,6 +8,7 @@ certificates) runs only when the files of tools/bundle.json are in tools/_bundle
 from concurrent.futures import ThreadPoolExecutor
 import http.client
 import json
+import os
 import re
 import shutil
 import socket
@@ -208,6 +209,13 @@ def server(out, base):
     notices = (kit / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
     assert all(f"### {n} " in notices for n in ("msgpack", "h2", "hpack", "hyperframe", "cryptography", "cffi", "pycparser"))
     assert not check.problems(kit)
+    # settings of another Python on the PC do not reach the bundled one when a menu script starts it
+    (base / "other").mkdir()
+    (base / "other/msgpack.py").write_text("", encoding="utf-8")
+    (base / "ask.ps1").write_text(f". '{kit}\\_kit\\kit\\common.ps1'\n& (Get-PythonExe) -B -c 'import msgpack; print(msgpack.__file__)'\n", encoding="utf-8-sig")
+    done = subprocess.run([*kit_test.PS, str(base / "ask.ps1")], capture_output=True, timeout=60,
+                          env=dict(os.environ, PYTHONHOME=str(base / "none"), PYTHONPATH=str(base / "other")))
+    assert "site-packages\\msgpack\\__init__.py" in done.stdout.decode("utf-8"), done
     made = subprocess.run([python, "-B", str(kit / "_b/certs/make_certs.py")], capture_output=True, timeout=120)
     assert made.returncode == 0 and not check.CJK.search(made.stdout.decode("utf-8")), made
     with socket.socket() as s:
@@ -252,9 +260,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="tools-test-", ignore_cleanup_errors=True) as folder:
         base = Path(folder)
         documents(base)                         # before the threads: it swaps a list of build_release
+        (base / "i").mkdir()
         with ThreadPoolExecutor(4) as pool:
             first = {"conversion": pool.submit(conversion), "merge": pool.submit(merging), "import": pool.submit(importing, base / "i")}
-            (base / "i").mkdir()
             out = base / "out"
             out.mkdir()
             missing, _ = build_release.build(out)
